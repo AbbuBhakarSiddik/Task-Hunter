@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light mode: low-white backdrop & soft low-white components with crisp shadows */
+:root {
+  --bg: #e6ebf1;
+  --page-fg: #142033;
+  --page-fg-muted: #4c5d75;
+  --page-accent: #0f766e;
+
+  --surface: #f4f6f8;
+  --surface-muted: #e5eaf1;
+  --input-bg: #eef1f5;
+  --border: #d3dbe5;
+  --fg: #142033;
+  --fg-muted: #4c5d75;
+
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-fg: #f4f6f8;
+
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --danger-border: #fca5a5;
+
+  --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.07);
+  --shadow-nav: 0 2px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* Dark mode: navy blue background with elevated off-white components */
+.dark {
+  --bg: #0e1c36;
+  --page-fg: #eef2f7;
+  --page-fg-muted: #b5c4de;
+  --page-accent: #5eead4;
+
+  --surface: #edf0f4;
+  --surface-muted: #dce2ec;
+  --input-bg: #f6f8fa;
+  --border: #c5cfdd;
+  --fg: #0e1c36;
+  --fg-muted: #435570;
+
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-fg: #f4f6f8;
+
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --danger-border: #f87171;
+
+  --shadow-card: 0 10px 26px rgba(2, 8, 23, 0.42), 0 2px 6px rgba(2, 8, 23, 0.28);
+  --shadow-sm: 0 4px 10px rgba(2, 8, 23, 0.28);
+  --shadow-nav: 0 6px 20px rgba(2, 8, 23, 0.35);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--page-fg);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Component elevation utilities (work cleanly across both modes) */
+.card-surface {
+  background-color: var(--surface);
+  color: var(--fg);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.control-surface {
+  background-color: var(--surface);
+  color: var(--fg);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-surface {
+  background-color: var(--surface);
+  color: var(--fg);
+  border-color: var(--border);
+  box-shadow: var(--shadow-nav);
+}
+
+.page-title {
+  color: var(--page-fg);
+}
+
+.page-subtitle {
+  color: var(--page-fg-muted);
+}
